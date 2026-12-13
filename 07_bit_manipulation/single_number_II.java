@@ -1,5 +1,3 @@
-import java.util.HashMap;
-
 public class single_number_II {
     public static int elementThatAppearsOnce(int[] nums) {
         int result = 0;
