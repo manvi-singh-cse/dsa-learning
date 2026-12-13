@@ -3,16 +3,13 @@ import java.util.Scanner;
 public class palindrome_string {
     public static boolean checkPalindrome(String str) {
         str = str.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
-
         int j = 0;
-
         for (int i = str.length() - 1; i >= 0; i--) {
             if (str.charAt(i) != str.charAt(j)) {
                 return false;
             }
             j++;
         }
-
         return true;
     }
 
