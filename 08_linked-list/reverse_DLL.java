@@ -1,5 +1,3 @@
-import java.util.Stack;
-
 public class reverse_DLL {
     static class Node {
         int data;
