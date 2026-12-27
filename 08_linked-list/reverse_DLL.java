@@ -32,18 +32,14 @@ public class reverse_DLL {
             return head;
 
         Node temp = head;
-        Stack<Integer> stack = new Stack<>();
-        // Node temp = new Node(value, current, null);
+        Node last = null;
         while (temp != null) {
-            stack.push(temp.data);
-            temp = temp.next;
+            last = temp.prev;
+            temp.prev = temp.next;
+            temp.next = last;
+            temp = temp.prev;
         }
-
-        temp = head;
-        while (temp != null) {
-            temp.data = stack.pop();
-            temp = temp.next;
-        }
+        head = last.prev;
         return head;
     }
 
