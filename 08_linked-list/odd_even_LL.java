@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 public class odd_even_LL {
     static class Node {
         int data;
