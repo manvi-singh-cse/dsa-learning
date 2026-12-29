@@ -28,32 +28,19 @@ public class odd_even_LL {
     }
 
     public static Node oddEvenList(Node head) {
-        int count = 1;
-        Node temp = head;
-        ArrayList<Integer> odds = new ArrayList<>();
-        ArrayList<Integer> evens = new ArrayList<>();
+        Node odd = head;
+        Node even = head.next;
+        Node evenHead = head.next;
 
-        while (temp != null) {
-            if (count % 2 == 0) {
-                evens.add(temp.data);
-            }
-            if (count % 2 == 1) {
-                odds.add(temp.data);
-            }
-            count++;
-            temp = temp.next;
-        }
-        temp = head;
-        for (int val : odds) {
-            temp.data = val;
-            temp = temp.next;
+        while (even != null && even.next != null) {
+            odd.next = odd.next.next;
+            even.next = even.next.next;
+
+            odd = odd.next;
+            even = even.next;
         }
 
-        for (int val : evens) {
-            temp.data = val;
-            temp = temp.next;
-        }
-
+        odd.next = evenHead;
         return head;
     }
 
