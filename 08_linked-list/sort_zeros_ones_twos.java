@@ -25,38 +25,34 @@ public class sort_zeros_ones_twos {
     }
 
     public static Node sort_0_1_2(Node head) {
-        int zeros = 0;
-        int ones = 0;
-        int twos = 0;
+        Node zerosHead = new Node(-1);
+        Node onesHead = new Node(-1);
+        Node twosHead = new Node(-1);
+
+        Node zero = zerosHead;
+        Node one = onesHead;
+        Node two = twosHead;
 
         Node temp = head;
+
         while (temp != null) {
             if (temp.data == 0) {
-                zeros++;
+                zero.next = temp;
+                zero = temp;
             } else if (temp.data == 1) {
-                ones++;
+                one.next = temp;
+                one = temp;
             } else {
-                twos++;
+                two.next = temp;
+                two = temp;
             }
             temp = temp.next;
         }
 
-        temp = head;
-        while (temp != null) {
-            if (zeros > 0) {
-                temp.data = 0;
-                zeros--;
-            } else if (ones > 0) {
-                temp.data = 1;
-                ones--;
-            } else if (twos > 0) {
-                temp.data = 2;
-                twos--;
-            }
-            temp = temp.next;
-        }
-
-        return head;
+        zero.next = (onesHead.next != null) ? (onesHead.next) : (twosHead.next);
+        one.next = twosHead.next;
+        two.next = null;
+        return (zerosHead.next);
     }
 
     public static void main(String[] args) {
